@@ -6,14 +6,12 @@
   const still = new URLSearchParams(location.search).has('still');
   const film = one('#hc-video-dialog');
   const guide = one('#hc-guide-dialog');
-  const cookies = one('#hc-cookie-dialog');
   let overlayTrigger = null;
   let mediaAllowed = false;
   const readChoice = () => {try {return JSON.parse(localStorage.getItem('roypow-preview-privacy-v2') || 'null');} catch {return null;}};
   const choice = readChoice();
   mediaAllowed = !!choice?.externalVideo;
-  function remember(externalVideo) {mediaAllowed = externalVideo;try {localStorage.setItem('roypow-preview-privacy-v2',JSON.stringify({essential:true,externalVideo}));} catch {} one('.hc-cookie-banner').hidden = true;}
-  if (!choice) one('.hc-cookie-banner').hidden = false;
+  function remember(externalVideo) {mediaAllowed = externalVideo;try {localStorage.setItem('roypow-preview-privacy-v2',JSON.stringify({essential:true,externalVideo}));} catch {}}
   function show(dialog, trigger) {overlayTrigger = trigger;dialog.showModal();document.body.classList.add('modal-open');}
   all('[data-brand-film]').forEach(button => button.addEventListener('click', () => {
     // Deliberate play is permission to request the official external video. No preloading.
@@ -28,15 +26,10 @@
     show(film,button);
   }));
   all('[data-guide]').forEach(button => button.addEventListener('click', () => show(guide,button)));
-  all('[data-cookie-preferences]').forEach(button => button.addEventListener('click', () => {one('#hc-media-consent').checked = mediaAllowed;show(cookies,button);}));
-  one('[data-save-cookies]').addEventListener('click', () => {remember(one('#hc-media-consent').checked);cookies.close();});
-  one('[data-essential-cookies]').addEventListener('click', () => remember(false));
-  one('[data-accept-cookies]').addEventListener('click', () => remember(true));
   one('[data-close-film]').addEventListener('click', () => film.close());
   one('[data-close-guide]').addEventListener('click', () => guide.close());
-  one('[data-close-cookie]').addEventListener('click', () => cookies.close());
   one('[data-guide-fitment]').addEventListener('click', () => guide.close());
-  [film,guide,cookies].forEach(dialog => {
+  [film,guide].forEach(dialog => {
     dialog.addEventListener('click', event => {if(event.target !== dialog) return;const r = dialog.getBoundingClientRect();if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();});
     dialog.addEventListener('close', () => {if(dialog === film) one('.hc-video-player').replaceChildren();if(!one('dialog[open]')) document.body.classList.remove('modal-open');if(overlayTrigger?.isConnected) overlayTrigger.focus({preventScroll:true});});
   });

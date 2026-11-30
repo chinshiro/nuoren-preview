@@ -60,3 +60,8 @@
 }
 
 @media(max-width:480px) { .header-actions .header-dealer { display:none; } }
+
+/* 2C commerce icons: account + cart (preview) */
+.header-cart { position:relative; }
+.header-cart .cart-count { position:absolute; top:1px; right:-2px; min-width:15px; height:15px; padding:0 4px; border-radius:999px; background:#202522; color:#fff; font-size:9px; font-weight:600; line-height:15px; letter-spacing:0; text-align:center; }
+@media(max-width:760px) { .header-cart .cart-count { top:0; right:-3px; } }
