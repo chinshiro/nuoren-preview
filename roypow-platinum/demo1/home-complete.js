@@ -9,10 +9,10 @@
   const cookies = one('#hc-cookie-dialog');
   let overlayTrigger = null;
   let mediaAllowed = false;
-  const readChoice = () => {try {return JSON.parse(localStorage.getItem('roypow-preview-privacy') || 'null');} catch {return null;}};
+  const readChoice = () => {try {return JSON.parse(localStorage.getItem('roypow-preview-privacy-v2') || 'null');} catch {return null;}};
   const choice = readChoice();
   mediaAllowed = !!choice?.externalVideo;
-  function remember(externalVideo) {mediaAllowed = externalVideo;try {localStorage.setItem('roypow-preview-privacy',JSON.stringify({essential:true,externalVideo}));} catch {} one('.hc-cookie-banner').hidden = true;}
+  function remember(externalVideo) {mediaAllowed = externalVideo;try {localStorage.setItem('roypow-preview-privacy-v2',JSON.stringify({essential:true,externalVideo}));} catch {} one('.hc-cookie-banner').hidden = true;}
   if (!choice) one('.hc-cookie-banner').hidden = false;
   function show(dialog, trigger) {overlayTrigger = trigger;dialog.showModal();document.body.classList.add('modal-open');}
   all('[data-brand-film]').forEach(button => button.addEventListener('click', () => {
@@ -31,6 +31,7 @@
   all('[data-cookie-preferences]').forEach(button => button.addEventListener('click', () => {one('#hc-media-consent').checked = mediaAllowed;show(cookies,button);}));
   one('[data-save-cookies]').addEventListener('click', () => {remember(one('#hc-media-consent').checked);cookies.close();});
   one('[data-essential-cookies]').addEventListener('click', () => remember(false));
+  one('[data-accept-cookies]').addEventListener('click', () => remember(true));
   one('[data-close-film]').addEventListener('click', () => film.close());
   one('[data-close-guide]').addEventListener('click', () => guide.close());
   one('[data-close-cookie]').addEventListener('click', () => cookies.close());
@@ -61,6 +62,7 @@
     one('#hero-title').innerHTML = slide.title;
     one('.hero-description').textContent = slide.copy;
     const cta = one('.hero-actions .button');cta.textContent = slide.cta;cta.href = slide.href;
+    const secondary=one('.hero-secondary');if(secondary)secondary.hidden=secondary.getAttribute('href')===slide.href;
     all('[data-hero-slide]').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
     if (!reduced.matches && !still) one('.hero-content').animate([{opacity:.25,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.22,1,.36,1)'});
   }));

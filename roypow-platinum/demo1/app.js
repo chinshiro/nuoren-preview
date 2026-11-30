@@ -19,8 +19,8 @@ function closeMenus() {
     document.getElementById(button.getAttribute('aria-controls')).hidden = true;
   });
 }
-$$('.nav-toggle').forEach(button => button.addEventListener('click', () => {
-  const opening = button.getAttribute('aria-expanded') !== 'true';
+$$('.nav-toggle').forEach(button => button.addEventListener('click', event => {
+  const opening = event.detail > 0 && matchMedia('(min-width:1181px) and (hover:hover)').matches ? true : button.getAttribute('aria-expanded') !== 'true';
   closeMenus();
   button.setAttribute('aria-expanded', String(opening));
   document.getElementById(button.getAttribute('aria-controls')).hidden = !opening;
