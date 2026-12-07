@@ -67,6 +67,7 @@ $$('[data-photo]').forEach(button => button.addEventListener('click', () => setP
 
 function selectVoltage(voltage) {
   currentVoltage = voltage;
+  if (!$('#battery-panel')) { openDialog(voltage === '48' ? 'product' : 'quote'); return; }
   $$('.voltage-tabs button').forEach(button => {
     const selected = button.dataset.voltage === voltage;
     button.setAttribute('aria-selected', String(selected));
@@ -91,7 +92,7 @@ function selectVoltage(voltage) {
   if (is48) setPhoto(0);
   window.ScrollTrigger?.refresh();
 }
-$$('[data-voltage]').forEach(button => button.addEventListener('click', () => { selectVoltage(button.dataset.voltage); closeMenus(); closeMobile(); }));
+$$('[data-voltage]').forEach(button => button.addEventListener('click', event => { if(!$('#battery-panel')) event.preventDefault(); selectVoltage(button.dataset.voltage); closeMenus(); closeMobile(); }));
 $$('.voltage-tabs [role=tab]').forEach((tab, index, tabs) => tab.addEventListener('keydown', event => {
   let next;
   if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
@@ -108,8 +109,10 @@ $$('.system-accordion details').forEach(detail => detail.addEventListener('toggl
 
 const policyPage = (title, text) => ({kicker:'SERVICES / '+title.toUpperCase(),title,body:`<p>${text}</p><p>Contact our team for the applicable terms for your product and location.</p>${emailButton('Request policy information','ROYPOW Platinum — '+title+' inquiry','Product of interest:\nLocation:\nQuestions:\n')}`});
 const pages = {
+  cartfit: () => ({kicker:"CART COMPATIBILITY",title:"Find your fit.",body:`<form id="fitment-form" class="inquiry-fields"><label>Cart brand<select name="brand" required><option value="">Select your brand</option><option>Club Car</option><option>E-Z-GO</option><option>Yamaha</option><option>Other</option></select></label><label>Cart model<input name="model" placeholder="Enter your model" required autocomplete="off"></label><label>System voltage<select name="voltage" required><option value="">Select voltage</option><option value="36">36V</option><option value="48">48V</option><option value="72">72V</option><option value="Not sure">I am not sure</option></select></label><button class="button button-dark" type="submit">Review my cart</button></form>`}),
+  batteries: () => ({kicker:"GOLF CART BATTERIES",title:"Find your battery.",body:`<p>Choose your cart’s system voltage.</p><div class="battery-options"><button class="button button-dark" data-voltage="48" data-dialog="product">PT6000 · 48V 120Ah</button><button class="text-link" data-dialog="quote" data-battery-inquiry="36">36V options</button><button class="text-link" data-dialog="quote" data-battery-inquiry="72">72V options</button></div>`}),
   payment: () => policyPage('Payment Methods','Discuss the payment arrangements for your business inquiry with our team.'),
-  warranty: () => policyPage('Warranty Policy','Request the confirmed warranty document for the product you are considering.'),
+  warranty: () => ({kicker:'12-YEAR WARRANTY',title:'12-year warranty.',body:`<p>Coverage, eligibility and exclusions will be defined in the final warranty policy.</p>${emailButton('Request warranty details','ROYPOW Platinum — 12-year warranty details')}`}),
   shipping: () => policyPage('Shipping Policy','Ask about delivery availability and shipping arrangements for your destination.'),
   returns: () => policyPage('Return Policy','Request the applicable return conditions before placing an order.'),
   blogs: () => ({kicker:'EXPLORE / BLOGS',title:'Battery stories & know-how.',body:`<p>Explore ROYPOW Platinum product stories and golf cart battery knowledge.</p>${emailButton('Ask for product information','ROYPOW Platinum — product knowledge inquiry')}`}),
@@ -141,6 +144,7 @@ function openDialog(key) {
   $('#dialog-kicker').textContent = page.kicker;
   $('#dialog-title').innerHTML = page.title;
   $('#dialog-body').innerHTML = page.body;
+  bindFitmentForm();
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   $('.dialog-close').focus({preventScroll:true});
@@ -159,20 +163,24 @@ function openDialog(key) {
   });
 }
 document.addEventListener('click', event => {
+  const inquiry = event.target.closest('[data-battery-inquiry]');
+  if(inquiry) currentVoltage = inquiry.dataset.batteryInquiry;
   const trigger = event.target.closest('[data-dialog]');
-  if (trigger) openDialog(trigger.dataset.dialog);
+  if (trigger) { event.preventDefault(); openDialog(trigger.dataset.dialog); }
   const systemLink = event.target.closest('[data-system]');
   if (systemLink) { const panel = document.getElementById(`system-${systemLink.dataset.system}`); if (panel?.tagName === 'DETAILS') panel.open = true; }
   if (event.target.closest('a[href^="#"]')) { closeMenus(); closeMobile(); }
 });
-$('#fitment-form').addEventListener('submit', event => {
+function bindFitmentForm() {
+$('#fitment-form')?.addEventListener('submit', event => {
   event.preventDefault();
   const fields = new FormData(event.currentTarget);
   fitment = {brand:fields.get('brand'),model:fields.get('model').trim(),voltage:fields.get('voltage')};
   if (!fitment.model) { event.currentTarget.elements.model.setCustomValidity('Please enter your cart model.'); event.currentTarget.elements.model.reportValidity(); return; }
   openDialog('fitment');
 });
-$('#fitment-form input[name=model]').addEventListener('input', event => event.target.setCustomValidity(''));
+$('#fitment-form input[name=model]')?.addEventListener('input', event => event.target.setCustomValidity(''));
+}
 $('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); if (dialogTrigger?.isConnected && dialogTrigger.getClientRects().length) dialogTrigger.focus({preventScroll:true}); else if (mobileToggle.getClientRects().length) mobileToggle.focus({preventScroll:true}); });

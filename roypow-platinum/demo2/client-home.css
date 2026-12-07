@@ -1,0 +1,102 @@
+/* Selected Direction B: seven concise homepage chapters. */
+.client-chapter { padding-block:64px; }
+.client-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:30px; }
+.client-head h2,.client-story h2,.client-advantages h2 { font-size:clamp(32px,3.5vw,48px); line-height:1.08; font-weight:400; letter-spacing:-.055em; }
+.client-head .eyebrow,.client-advantages .eyebrow,.client-story .eyebrow { margin-bottom:16px; }
+.client-advantages { background:#fff; }
+.client-advantages-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:65px; align-items:center; }
+.client-specs { display:flex; gap:28px; margin:28px 0; }
+.client-specs div { min-width:0; }
+.client-specs dt { font-size:12px; color:var(--muted); margin-top:8px; }
+.client-specs dd { margin:0; font-size:23px; letter-spacing:-.045em; }
+.client-capabilities { font-size:14px; color:var(--muted); line-height:1.6; }
+.client-factory { margin:0; }
+.client-factory img { width:100%; height:280px; object-fit:cover; }
+.client-factory figcaption { margin-top:10px; font-size:12px; color:var(--muted); }
+.client-categories { background:#edf0f2; }
+.client-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.client-category { background:#fff; min-width:0; display:flex; flex-direction:column; }
+.client-category-media { height:218px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:#f6f7f8; }
+.client-category-media>img { width:100%; height:100%; object-fit:contain; }
+.client-category-copy { padding:23px 25px 26px; }
+.client-category h3 { font-size:23px; line-height:1.18; letter-spacing:-.045em; font-weight:400; }
+.client-category-copy>p { font-size:13px; color:var(--muted); margin:9px 0 21px; }
+.client-category-copy .text-link { font-size:14px; }
+.client-system-art { display:grid; grid-template-columns:1fr 1fr; gap:18px 35px; }
+.client-system-art span { display:flex; align-items:center; gap:8px; font-size:11px; color:#677b87; }
+.client-system-art svg { width:36px; height:36px; stroke:#677b87; }
+.client-accessory-art>svg { width:100px; height:100px; stroke:#718794; }
+.hc-reviews.client-chapter { padding-block:56px; background:#fff; }
+.hc-reviews.client-chapter h2 { font-size:clamp(32px,3.5vw,48px); }
+.hc-reviews.client-chapter .hc-review { min-height:210px; padding:24px; background:#f2f4f5; border-top:1px solid #dbe0e3; }
+.hc-reviews.client-chapter blockquote { font-size:20px; line-height:1.35; }
+.hc-reviews.client-chapter .hc-review-person { margin-top:23px; }
+.client-ownership { background:#edf0f2; }
+.client-ownership-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.client-range,.client-warranty { min-height:338px; padding:36px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; position:relative; overflow:hidden; }
+.client-range { isolation:isolate; color:#fff; background:#263940; }
+.client-range>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.client-range:after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#122128e6,#1221285e); }
+.client-range h3 { font-size:40px; letter-spacing:-.055em; line-height:1.08; font-weight:400; }
+.client-range p { font-size:14px; margin:18px 0 26px; color:#e0e7e9; }
+.client-range .button { min-height:46px; font-size:14px; }
+.client-warranty { background:#fff; }
+.client-warranty-lockup { display:flex; align-items:center; gap:22px; }
+.client-warranty-number { font-size:128px; letter-spacing:-.09em; line-height:.9; font-weight:400; }
+.client-warranty h3 { font-size:25px; line-height:1.18; letter-spacing:-.04em; font-weight:400; }
+.client-warranty .text-link { margin-top:30px; font-size:14px; }
+.client-warranty-note { font-size:11px; color:var(--muted); margin-top:16px; line-height:1.5; }
+.hc-film.client-chapter { padding-block:58px; }
+.hc-film.client-chapter .hc-film-screen { height:390px; }
+.client-story { background:#edf0f2; }
+.client-story-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:68px; }
+.client-story-grid>img { width:100%; height:300px; object-fit:cover; }
+.client-story-copy>p:not(.eyebrow) { font-size:15px; line-height:1.7; color:var(--muted); max-width:450px; margin:23px 0; }
+.client-story-actions { display:flex; flex-wrap:wrap; align-items:center; gap:25px; }
+.client-story-actions .button { font-size:14px; }
+.client-story-actions .text-link { font-size:14px; }
+.client-anchor { scroll-margin-top:130px; display:block; }
+.dialog-shell .fitment-form { display:grid; grid-template-columns:1fr; gap:18px; }
+.dialog-shell .fitment-form .button { background:var(--ink); color:#fff; }
+.client-home .hero-summary .button { min-height:52px; }
+@media(min-width:761px) {
+ .client-home .hero { min-height:700px; height:calc(100svh - 0px); max-height:900px; }
+}
+@media(max-width:1000px) {
+ .client-advantages-grid,.client-story-grid { gap:35px; }
+ .client-category-copy { padding:20px; }
+ .client-category h3 { font-size:21px; }
+ .client-system-art { gap:15px; }
+ .client-system-art span { flex-direction:column; gap:5px; }
+}
+@media(max-width:760px) {
+ .client-chapter { padding-block:42px; }
+ .client-head { margin-bottom:25px; align-items:flex-start; }
+ .client-head h2,.client-story h2,.client-advantages h2,.hc-reviews.client-chapter h2 { font-size:34px; }
+ .client-advantages-grid,.client-story-grid { grid-template-columns:1fr; gap:26px; }
+ .client-specs { gap:24px; margin:24px 0; }
+ .client-specs dd { font-size:23px; }
+ .client-factory img { height:190px; }
+ .client-category-grid { grid-template-columns:1fr; gap:15px; }
+ .client-category-media { height:200px; }
+ .client-category-copy { padding:22px; }
+ .client-category h3 { font-size:25px; }
+ .client-category-copy>p { margin-bottom:18px; }
+ .client-system-art { gap:23px 35px; }
+ .client-system-art span { flex-direction:row; gap:9px; }
+ .hc-reviews.client-chapter { padding-block:42px; }
+ .client-ownership-grid { grid-template-columns:1fr; gap:16px; }
+ .client-range,.client-warranty { min-height:290px; padding:28px; }
+ .client-range h3 { font-size:35px; }
+ .client-warranty-number { font-size:118px; }
+ .hc-film.client-chapter { padding-block:42px; }
+ .hc-film.client-chapter .hc-film-screen { height:245px; }
+ .client-story-grid>img { height:220px; }
+ .client-story-copy>p:not(.eyebrow) { margin-block:20px; }
+ .client-head .hc-preview-note { max-width:120px; font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) { .client-home * { scroll-behavior:auto!important; } }
+
+.battery-options { display:grid; gap:18px; margin-top:25px; justify-items:start; }
+.client-system-art,.client-accessory-art { color:#5d7380; }
+.client-system-art svg,.client-accessory-art>svg { stroke:currentColor; }

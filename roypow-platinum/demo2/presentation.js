@@ -33,7 +33,7 @@
   field.addEventListener('input',filter);
   one('.presentation-search-form').addEventListener('submit',event => {event.preventDefault();filter();});
   results.forEach(button => button.addEventListener('click',() => {
-    if(button.dataset.searchVoltage) one(`#tab-${button.dataset.searchVoltage}`).click();
+    if(button.dataset.searchVoltage) { const tab=one(`#tab-${button.dataset.searchVoltage}`); if(tab) tab.click(); else currentVoltage=button.dataset.searchVoltage; }
     closeSearch();
   }));
   const desktop = matchMedia('(min-width:1181px) and (hover:hover)');
