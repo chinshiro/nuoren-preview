@@ -75,9 +75,12 @@
   <section class="white-panel split-panel enriched-form" id="fitment">
     <div><h2>Find the right fit</h2><p>Prepare the details our team uses to review battery fit and installation requirements.</p>
       <ul class="check-list"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 1-5-7m-8 8 4 4L22 6"/></svg><span>Brand and model from the cart ID plate</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 1-5-7m-8 8 4 4L22 6"/></svg><span>Existing battery and charger labels</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 1-5-7m-8 8 4 4L22 6"/></svg><span>Any changes to the tray or drive system</span></li></ul>
+      <p>Looking at other ROYPOW batteries? The brand guide covers the wider range. Use this form to prepare a separate Platinum fit check.</p>
+      <a class="text-link" href="https://www.roypow.com/select-golf-cart-batteries-by-brand/">Browse ROYPOW’s cart brand guide</a>
     </div>
     <form class="compact-form" data-summary="fitment">
-      <label>Cart brand <input name="brand" required placeholder="e.g. Club Car"></label>
+      <label>Cart brand <input name="brand" list="cart-brand-examples" required placeholder="e.g. Club Car"></label>
+      <datalist id="cart-brand-examples"><option value="Club Car"><option value="E-Z-GO"><option value="Yamaha"></datalist>
       <label>Cart model <input name="model" required placeholder="e.g. Tempo"></label>
       <label>Model year <input name="year" type="number" min="1950" max="2100" placeholder="Optional"></label>
       <label>System voltage <select name="voltage" required><option value="">Select voltage</option><option>36V</option><option>48V</option><option>72V</option><option>Not sure</option></select></label>
