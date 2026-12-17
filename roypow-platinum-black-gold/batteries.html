@@ -7,6 +7,7 @@
   <meta name="description" content="Explore the 36V, 48V and 72V Platinum lineup.">
   <title>Golf Cart Batteries | ROYPOW Platinum</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interior.css">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -33,36 +34,49 @@
     </div>
   </div>
 </header>
-<main id="main"><section class="page-intro"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#products-heading">Products</a><span aria-hidden="true">/</span><span aria-current="page">Golf Cart Batteries</span></nav><h1>Golf Cart Batteries</h1><p>Explore the Platinum lineup by voltage class and get help finding the right fit for your cart.</p></div></section>
-<div class="wrap page-body">
-  <div class="lineup-filter" data-voltage-filter hidden>
-    <span id="voltage-label">Filter by voltage</span>
-    <div class="filter-options" role="group" aria-labelledby="voltage-label">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="36V" aria-pressed="false">36V</button>
-      <button type="button" data-filter="48V" aria-pressed="false">48V</button>
-      <button type="button" data-filter="72V" aria-pressed="false">72V</button>
+<main id="main"><section class="page-intro interior-hero ">
+      <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#products-heading">Products</a><span aria-hidden="true">/</span><span aria-current="page">Golf Cart Batteries</span></nav>
+        <div class="interior-hero-grid">
+          <div class="interior-hero-copy"><h1>Golf Cart Batteries</h1><p>Compare Platinum voltage classes, explore the PT6000 and confirm what fits your cart.</p><div class="action-row"><a class="button" href="#lineup">Explore the lineup</a><a class="text-link" href="#fitment">Check cart fit</a></div></div>
+          <div class="interior-hero-image"><img class="" src="assets/golf-life.jpg" alt="" fetchpriority="high"></div>
+        </div>
+      </div>
+    </section>
+<div class="wrap page-body interior-body">
+  <section class="interior-section lineup" id="lineup" aria-labelledby="lineup-title">
+    <header class="section-heading"><h2 id="lineup-title">Explore the Platinum lineup</h2><p>Use voltage to narrow the range, then confirm the pack and hardware for your cart.</p></header>
+    <div class="lineup-filter" data-voltage-filter hidden>
+      <span id="voltage-label">Filter by voltage</span>
+      <div class="filter-options" role="group" aria-labelledby="voltage-label">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="36V" aria-pressed="false">36V</button>
+        <button type="button" data-filter="48V" aria-pressed="false">48V</button>
+        <button type="button" data-filter="72V" aria-pressed="false">72V</button>
+      </div>
+      <span class="visually-hidden" role="status" data-filter-result></span>
     </div>
-    <span class="visually-hidden" role="status" data-filter-result></span>
-  </div>
-  <section class="product-grid" data-voltage-lineup aria-label="Platinum battery lineup">
-    <article class="product-card range-card" id="battery-36" data-voltage="36V">
-      <h2>36V</h2><div class="voltage-placeholder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 12h4m-2-2v4m5-2h3"/></svg></div>
-      <p>Product details coming soon</p>
-      <a class="button" href="contact.html?topic=36V%20battery#contact-form">Ask about 36V</a>
-    </article>
-    <article class="product-card range-card" data-voltage="48V">
-      <h2>48V · PT6000</h2><div class="category-media"><img class="" src="assets/pt6000-three-quarter-cutout.png" alt="PT6000 golf cart battery" loading="lazy" decoding="async"></div>
-      <p>120Ah · LiFePO₄</p><a class="button" href="pt6000.html">View PT6000</a>
-    </article>
-    <article class="product-card range-card" id="battery-72" data-voltage="72V">
-      <h2>72V</h2><div class="voltage-placeholder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 12h4m-2-2v4m5-2h3"/></svg></div>
-      <p>Product details coming soon</p>
-      <a class="button" href="contact.html?topic=72V%20battery#contact-form">Ask about 72V</a>
-    </article>
+    <div class="product-grid" data-voltage-lineup>
+      <article class="product-card range-card" id="battery-36" data-voltage="36V">
+        <h3>36V</h3><div class="voltage-placeholder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 12h4m-2-2v4m5-2h3"/></svg></div>
+        <p>Ask about options for a cart with a 36V system. Product details are coming soon.</p>
+        <a class="button" href="contact.html?topic=36V%20battery#contact-form">Ask about 36V</a>
+      </article>
+      <article class="product-card range-card range-feature" data-voltage="48V">
+        <h3>48V · PT6000</h3><div class="category-media"><img class="" src="assets/pt6000-three-quarter-cutout.png" alt="PT6000 golf cart battery" loading="lazy" decoding="async"></div>
+        <p>120Ah · LiFePO₄. View the pack, specifications and installation considerations.</p><a class="button" href="pt6000.html">View PT6000</a>
+      </article>
+      <article class="product-card range-card" id="battery-72" data-voltage="72V">
+        <h3>72V</h3><div class="voltage-placeholder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 12h4m-2-2v4m5-2h3"/></svg></div>
+        <p>Ask about options for a cart with a 72V system. Product details are coming soon.</p>
+        <a class="button" href="contact.html?topic=72V%20battery#contact-form">Ask about 72V</a>
+      </article>
+    </div>
   </section>
-  <section class="white-panel split-panel" id="fitment">
-    <div><h2>Find the right fit</h2><p>Share your cart details so our team can confirm battery compatibility and installation requirements.</p></div>
+  <section class="interior-section steps-panel"><header class="section-heading"><h2>From voltage to vehicle fit</h2></header><ol class="steps-grid"><li><h3>Identify your cart</h3><p>Note the brand, model, model year and original system voltage. Include any upgrades already made to the cart.</p></li><li><h3>Check the space</h3><p>Measure the compartment and photograph the mounting points and connector locations.</p></li><li><h3>Confirm the complete kit</h3><p>Ask support to check the pack, matched charger and installation hardware for your particular setup.</p></li></ol></section>
+  <section class="white-panel split-panel enriched-form" id="fitment">
+    <div><h2>Find the right fit</h2><p>Prepare the details our team uses to review battery fit and installation requirements.</p>
+      <ul class="check-list"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 1-5-7m-8 8 4 4L22 6"/></svg><span>Brand and model from the cart ID plate</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 1-5-7m-8 8 4 4L22 6"/></svg><span>Existing battery and charger labels</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 1-5-7m-8 8 4 4L22 6"/></svg><span>Any changes to the tray or drive system</span></li></ul>
+    </div>
     <form class="compact-form" data-summary="fitment">
       <label>Cart brand <input name="brand" required placeholder="e.g. Club Car"></label>
       <label>Cart model <input name="model" required placeholder="e.g. Tempo"></label>
@@ -72,6 +86,11 @@
       <div class="form-result" hidden><p role="status"></p><a class="text-link" data-inquiry href="contact.html#contact-form">Ask about compatibility →</a></div>
     </form>
   </section>
+  <section class="editorial-split interior-feature reverse">
+      <div><h2>Plan around the way you drive</h2><p>A cart used for a short neighborhood loop can have different needs from a cart taking several passengers up a slope.</p><p>Bring a typical route, passenger load and charging routine into the conversation along with your cart specifications.</p><div class="action-row"><a class="button" href="services.html#range">Plan your range</a><a class="text-link" href="battery-guide.html">Read the battery guide</a></div></div>
+      <img class="" src="assets/residential-drive.jpg" alt="Illustrative neighborhood golf cart scene" loading="lazy" decoding="async">
+    </section>
+  <section class="white-panel interior-faq"><h2>Battery selection FAQ</h2><details class="faq"><summary>Can I choose a battery based on voltage alone?</summary><p>Voltage is the starting point. Verify the tray, clearance, connectors and charger with your cart model and year before selecting a pack.</p></details><details class="faq"><summary>Why does PT6000 say 48V and 51.2V?</summary><p>48V is the golf cart battery class. The PT6000 product label lists 51.2V.</p></details><details class="faq"><summary>Can I get help with an altered or older cart?</summary><p>Share the original cart model, any controller or charger changes, and photos of the battery bay. That gives the team the information it needs to review the setup.</p></details><a class="text-link" href="services.html#faq">Open battery support</a></section>
 </div></main>
 <footer class="site-footer">
   <div class="footer-wrap">
